@@ -1,0 +1,15 @@
+[
+  {
+    "id": "book-1796990400000-d8b1-0",
+    "title": "Dragon Ball",
+    "kind": "Manga",
+    "status": "Owned",
+    "volume": "1",
+    "editor": "Glénat",
+    "author": "Akira Toriyama",
+    "isbn": "978-2-87695-205-8",
+    "published": "23/05/1993",
+    "notes": "Edition originale",
+    "addedAt": "2026-12-11T12:00:00.000Z"
+  }
+]
