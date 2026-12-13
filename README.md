@@ -12,6 +12,7 @@ Made with Claude Code x Gemini 3.8 Flash.
 
 - **⚡ Zero Installation & 100% Offline :** No Node.js, Python, or database engine required. Runs directly from your local filesystem in Microsoft Edge, Google Chrome, Firefox, or Safari.
 - **🏷️ Designed for Collectors :** First-class support for Manga, BDs, Comics, and Novels, with fields for Volume, Publisher/Editor, Author/Artist, ISBN, Publication Date, Notes, and complete inventory status tracking (*Owned*, *Wishlist*, *Lent*, *Borrowed*).
+- **💡 Smart Self-Learning Autocomplete :** Real-time, accent-tolerant, custom-styled suggestions on **Publisher/Editor** and **Author/Artist** fields based on your existing library, with keyboard navigation (`↑`/`↓`, `Enter`/`Tab`, `Escape`) and frequency indicators.
 - **📦 Batch Volume Creation :** Add an entire series run in a single submission:
   - Numeric ranges: `1-10` automatically creates 10 distinct volume entries (Tome 1 to 10).
   - Semicolon lists: `1;3;5` creates volumes 1, 3, and 5.
@@ -20,12 +21,13 @@ Made with Claude Code x Gemini 3.8 Flash.
 - **🎨 Modern Dark Aesthetic :** Deep obsidian and charcoal palette (`#0b0b0e`) with refined violet accents (`#8b5cf6`), customized rounded dropdown menus, and subtle animations.
 - **🔍 Instant Search & Multi-Filters :**
   - Real-time search across titles, authors, publishers, notes, and **ISBNs** (hyphen-tolerant: matches `978-2-87695-205-8` even if typed `9782876952058`).
+  - **Smart ISBN Formatting & ISO 2108 Validation :** Automatic mask calculation, structural verification, and official checksum validation (Modulo 10 / Modulo 11) preventing typos and missing digits.
   - Filter by category (*Manga*, *BD*, *Comic*, *Other*) and status (*Owned*, *Wishlist*, *Lent*, *Borrowed*).
   - Sort by recently added, oldest, title (A-Z / Z-A), and natural volume numbering.
 - **🗂️ Triple View Modes :**
   - **Series View :** Compact collector's matrix grouping titles that have 2 or more volumes. Shows a scrollable grid of color-coded volume pastilles reusing status colors (*Owned*, *Wishlist*, *Lent*, *Borrowed*). Clicking a series card switches immediately to the Cards view with strict filters pre-filled.
   - **Cards View :** Elegant visual cards featuring volume numbers, detailed metadata, notes, and quick 1-click status switching.
-  - **Table View :** Dense, spreadsheet-like tabular layout for reviewing large inventories at a glance.
+  - **Table View :** Dense, spreadsheet-like tabular layout for reviewing large inventories at a glance, with **multi-selection checkboxes**, Shift+Click range selection, and a **floating batch action bar** for mass deletion.
 - **💾 Local Persistence & Portable Backup :**
   - Saves instantly to browser `localStorage`.
   - **Export JSON :** Generates a timestamped backup file (`books.bkup.YYYYMMDDHH24MISS.json`).
@@ -93,6 +95,7 @@ Every exported book follows this clean, intuitive schema:
 | :--- | :--- | :---: | :--- |
 | `id` | String | Yes | Unique identifier generated as `book-[timestamp]-[random]-[index]`. |
 | `title` | String | Yes | Title of the work. |
+| `subtitle` | String | No | Secondary title or volume/issue subtitle (e.g. `"Romance Dawn"`, `"Le Lotus Bleu"`, `"Night of the Owls"`). |
 | `kind` | String | Yes | Category: `"Manga"`, `"BD"`, `"Comic"`, or `"Other"`. |
 | `status` | String | Yes | Status: `"Owned"`, `"Wishlist"`, `"Lent"`, or `"Borrowed"`. |
 | `volume` | String | No | Volume or issue number (e.g. `"1"`, `"23"`, or defaults to `"HS"` if unnumbered). |
@@ -110,7 +113,7 @@ Every exported book follows this clean, intuitive schema:
 ## 💡 Tips & Best Practices
 
 - **Backup Safety :** While your collection is saved automatically in your browser, clearing your browser's site data/cookies will clear the `localStorage`. Make it a habit to click **Export JSON** periodically—especially when the button glows red!
-- **Interactive Stat Tiles :** Clicking on any statistic card (*Manga*, *BD*, *Wishlist*, *Lent*, etc.) immediately filters the active Cards or Table view. Clicking an active tile again toggles it off, and clicking **Total Books** resets all filters and restores the default "Recently Added" sort order.
+- **Interactive Stat Tiles :** Clicking on any statistic card (*Manga*, *BD*, *Comics*, *Others*, *Wishlist*, *Lent*, etc.) immediately filters the active Cards or Table view. Clicking an active tile again toggles it off, and clicking **Total Books** resets all filters and restores the default "Recently Added" sort order.
 - **Fast Status Toggles :** You don't need to open the edit form to mark a wishlist item as purchased. Just click the **"Mark as Owned"** button directly on the card.
 - **Ownership Tracking :** The **Owned** statistic reflects your total owned collection (*Owned at home* + *Lent out*), with **Lent** acting as a sub-status highlighting books currently borrowed by someone else.
 - **Search Shortcuts :** Pressing `Escape` while typing in the search bar or clicking the cross icon `✕` instantly clears your search and restores the full catalog.
